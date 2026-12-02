@@ -282,7 +282,7 @@
           Astronomy Engine v2.1.19
         </span>
         <span class="px-2.5 py-1 rounded-full bg-slate-900/60 border border-emerald-500/40 text-emerald-300 text-[11px] font-medium">
-          Dahili Sentez Motoru v3.1 (API Gerekmez)
+          Dahili Sentez Motoru v3.2 (API Gerekmez)
         </span>
       </div>
     </div>
@@ -431,27 +431,25 @@
           <div id="tzFeedbackBox" class="hidden mt-2.5 rounded-lg px-3 py-2 text-xs leading-relaxed border"></div>
         </div>
 
-        <!-- 4. Doğum Yeri & Koordinatlar -->
+        <!-- 4. Doğum Yeri & Koordinatlar (Otomatik Arama) -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div class="md:col-span-6">
             <label for="birthPlace" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
-              4. Doğum Yeri <span class="text-slate-300 font-normal">(İl, İlçe, Mahalle)</span>
+              4. Doğum Yeri <span class="text-slate-300 font-normal">(İl, İlçe, Mahalle — otomatik bulunur)</span>
             </label>
-            <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative">
               <input
                 type="text"
                 id="birthPlace"
-                placeholder="Örn: İl, İlçe, Mahalle"
-                class="w-full flex-1 rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
+                placeholder="Örn: İzmir, Karşıyaka"
+                autocomplete="off"
+                class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 pl-3.5 pr-9 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
               />
-              <button
-                type="button"
-                id="btnFindBirthCoords"
-                class="btn-cosmic w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center justify-center gap-1.5"
-              >
-                <span id="birthGeoSpinner" class="hidden animate-spin">◌</span>
-                <span>📍 Koordinatları Bul</span>
-              </button>
+              <span
+                id="birthGeoSpinner"
+                title="Koordinat aranıyor..."
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-amber-400 animate-spin text-sm pointer-events-none"
+              >◌</span>
             </div>
           </div>
 
@@ -482,26 +480,24 @@
           </div>
         </div>
 
-        <!-- 6. Şu Anki Yaşam Yeri (Relokasyon) -->
+        <!-- 6. Şu Anki Yaşam Yeri (Relokasyon - Otomatik Arama) -->
         <div class="pt-3 border-t border-slate-700/60">
           <label for="currentPlace" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
-            6. Şu Anki Yaşam Yeri <span class="text-slate-300 font-normal">(Relokasyon / Yer Değişimi Analizi İçin)</span>
+            6. Şu Anki Yaşam Yeri <span class="text-slate-300 font-normal">(Relokasyon İçin — otomatik bulunur)</span>
           </label>
-          <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative">
             <input
               type="text"
               id="currentPlace"
               placeholder="Örn: İzmir, Menemen"
-              class="w-full flex-1 rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
+              autocomplete="off"
+              class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 pl-3.5 pr-9 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
             />
-            <button
-              type="button"
-              id="btnFindRelocCoords"
-              class="btn-cosmic w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center justify-center gap-1"
-            >
-              <span id="relocGeoSpinner" class="hidden animate-spin">◌</span>
-              <span>🧭 Relokasyon Bul</span>
-            </button>
+            <span
+              id="relocGeoSpinner"
+              title="Relokasyon aranıyor..."
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-amber-400 animate-spin text-sm pointer-events-none"
+            >◌</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
@@ -652,7 +648,7 @@
   </footer>
 
   <!-- ========================================================================= -->
-  <!-- JAVASCRIPT HESAPLAMA & ÖZGÜN ANALİZ MOTORU (v3.1 - Hata Düzeltmeli)       -->
+  <!-- JAVASCRIPT HESAPLAMA & ÖZGÜN ANALİZ MOTORU (v3.2 - Otomatik Koordinat)    -->
   <!-- ========================================================================= -->
   <script>
     (function () {
@@ -833,7 +829,6 @@
         return idx !== -1 ? text.slice(0, idx) : text;
       }
 
-      // Düzeltme #3: 30°00' taşmasını önleyen tam dakika bazlı burç/derece hesabı
       function getSignDetails(elon) {
         const normalized = norm360(elon);
         const totalMinutesAll = Math.round(normalized * 60) % (360 * 60);
@@ -946,7 +941,6 @@
         let houseSystemUsed = 'Placidus';
         let placidusCuspsDeg = [];
 
-        // Düzeltme #7: Kutup enlemlerinde ev terslenmesini önlemek için Eşit Ev yedeği
         if (Math.abs(latDeg) >= 65.5) {
           houseSystemUsed = 'Eşit Ev (Kutup Yedeği)';
           placidusCuspsDeg = Array.from({ length: 12 }, (_, i) => norm360(ascDeg + i * 30));
@@ -984,7 +978,6 @@
             dscDeg, norm360(c2 + 180), norm360(c3 + 180), mcDeg, c11, c12
           ];
 
-          // Monotonluk doğrulaması: toplam 360° değilse Eşit Ev yedeğine düş
           const spanSum = placidusCuspsDeg.reduce((acc, deg, i) => acc + norm360(placidusCuspsDeg[(i + 1) % 12] - deg), 0);
           if (Math.abs(spanSum - 360) > 0.1) {
             houseSystemUsed = 'Eşit Ev (Otomatik Yedek)';
@@ -1054,7 +1047,6 @@
         return results.sort((a, b) => a.orb - b.orb);
       }
 
-      // Düzeltme #6: Mart/Ekim son Pazar DST hesabı ve yurtdışı uyarısı
       function getLastSundayOfMonth(year, month1Based) {
         const lastDay = new Date(Date.UTC(year, month1Based, 0));
         return lastDay.getUTCDate() - lastDay.getUTCDay();
@@ -1138,17 +1130,26 @@
         detectTurkeyTimezone(parseInt(yVal, 10), parseInt(mVal, 10), parseInt(dVal, 10));
       }
 
-      async function fetchCoordinates(queryText, latInputId, lonInputId, spinnerId, label) {
+      // Otomatik koordinat bulma (istek iptali + son aranan kaydı)
+      const geoControllers = {};
+      const lastSearchedPlace = { birthPlace: '', currentPlace: '' };
+
+      async function fetchCoordinates(queryText, latInputId, lonInputId, spinnerId, label, fieldKey) {
         const q = queryText.trim();
-        if (!q) {
-          showStatus('Lütfen bir yer adı (İl, İlçe) giriniz.', 'error');
-          return;
+        if (q.length < 3) return false;
+
+        if (geoControllers[fieldKey]) {
+          geoControllers[fieldKey].abort();
         }
+        const controller = new AbortController();
+        geoControllers[fieldKey] = controller;
+
         const spinner = document.getElementById(spinnerId);
         spinner.classList.remove('hidden');
         try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`, {
-            headers: { 'Accept': 'application/json', 'Accept-Language': 'tr' }
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`, {
+            headers: { 'Accept': 'application/json', 'Accept-Language': 'tr' },
+            signal: controller.signal
           });
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
@@ -1156,18 +1157,55 @@
             const lon = parseFloat(data[0].lon);
             document.getElementById(latInputId).value = lat.toFixed(4);
             document.getElementById(lonInputId).value = lon.toFixed(4);
-            showStatus(`📍 ${label} koordinatları bulundu: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`, 'success');
+            lastSearchedPlace[fieldKey] = q;
+            showStatus(`📍 ${label} koordinatları otomatik bulundu: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`, 'success');
+
+            // Doğum yeri güncellendiyse yurtdışı saat dilimi kontrolünü yenile
+            if (fieldKey === 'birthPlace' && document.getElementById('tzOffset').value !== 'manual') {
+              triggerAutoTimezoneDetectionFromInputs();
+            }
+            return true;
           } else {
-            showStatus(`"${q}" için koordinat bulunamadı. Lütfen elle giriniz.`, 'warning');
+            showStatus(`"${q}" için koordinat bulunamadı. Farklı bir yazım deneyebilir veya elle girebilirsiniz.`, 'warning');
+            return false;
           }
         } catch (e) {
-          showStatus(`Arama hatası: ${e.message}`, 'error');
+          if (e.name !== 'AbortError') {
+            showStatus(`Koordinat arama hatası: ${e.message}`, 'error');
+          }
+          return false;
         } finally {
-          spinner.classList.add('hidden');
+          if (geoControllers[fieldKey] === controller) {
+            spinner.classList.add('hidden');
+          }
         }
       }
 
-      // Düzeltme #2: Kelime ortasından kesme (.slice) olmadan akıcı rapor üretimi
+      function attachAutoGeocode(inputId, latId, lonId, spinnerId, label) {
+        let timer = null;
+        const inputEl = document.getElementById(inputId);
+
+        const runSearch = () => {
+          const val = inputEl.value.trim();
+          if (val.length < 3 || val === lastSearchedPlace[inputId]) return;
+          fetchCoordinates(val, latId, lonId, spinnerId, label, inputId);
+        };
+
+        inputEl.addEventListener('input', () => {
+          clearTimeout(timer);
+          if (inputEl.value.trim().length < 3) {
+            lastSearchedPlace[inputId] = '';
+            return;
+          }
+          timer = setTimeout(runSearch, 800);
+        });
+
+        inputEl.addEventListener('blur', () => {
+          clearTimeout(timer);
+          runSearch();
+        });
+      }
+
       function generateUniquePersonalReport(data) {
         const pMap = {};
         data.bodies.forEach(b => { pMap[b.name] = b; });
@@ -1296,7 +1334,18 @@
       let latestChartData = null;
       let latestMarkdownText = '';
 
-      function calculateAndRenderChart() {
+      async function calculateAndRenderChart() {
+        const birthPlaceRaw = document.getElementById('birthPlace').value.trim();
+        const currentPlaceRaw = document.getElementById('currentPlace').value.trim();
+
+        // Kullanıcı yer adı yazıp beklemeden Hesapla'ya bastıysa koordinatları önce otomatik bul
+        if (birthPlaceRaw.length >= 3 && (Number.isNaN(parseFloat(document.getElementById('birthLat').value)) || Number.isNaN(parseFloat(document.getElementById('birthLon').value)))) {
+          await fetchCoordinates(birthPlaceRaw, 'birthLat', 'birthLon', 'birthGeoSpinner', 'Doğum Yeri', 'birthPlace');
+        }
+        if (currentPlaceRaw.length >= 3 && (Number.isNaN(parseFloat(document.getElementById('relocLat').value)) || Number.isNaN(parseFloat(document.getElementById('relocLon').value)))) {
+          await fetchCoordinates(currentPlaceRaw, 'relocLat', 'relocLon', 'relocGeoSpinner', 'Relokasyon', 'currentPlace');
+        }
+
         const fullName = document.getElementById('fullName').value.trim() || 'İsimsiz Danışan';
         const day = parseInt(document.getElementById('birthDay').value, 10);
         const month = parseInt(document.getElementById('birthMonth').value, 10);
@@ -1304,12 +1353,11 @@
         const hour = parseInt(document.getElementById('birthHour').value, 10);
         const minute = parseInt(document.getElementById('birthMinute').value, 10);
 
-        const birthPlace = document.getElementById('birthPlace').value.trim() || 'Belirtilmedi';
+        const birthPlace = birthPlaceRaw || 'Belirtilmedi';
         const birthLat = parseFloat(document.getElementById('birthLat').value);
         const birthLon = parseFloat(document.getElementById('birthLon').value);
 
-        const currentPlace = document.getElementById('currentPlace').value.trim() || birthPlace;
-        // Düzeltme #1: 0.0° enlem/boylam değerinin falsy olarak yutulmasını önle
+        const currentPlace = currentPlaceRaw || birthPlace;
         const rawRelocLat = parseFloat(document.getElementById('relocLat').value);
         const rawRelocLon = parseFloat(document.getElementById('relocLon').value);
         const relocLat = Number.isNaN(rawRelocLat) ? birthLat : rawRelocLat;
@@ -1322,7 +1370,6 @@
           throw new Error('Saat 0-23, dakika 0-59 aralığında olmalıdır.');
         }
 
-        // Düzeltme #4: 31 Şubat gibi geçersiz takvim tarihlerini yakala
         const checkDate = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
         if (
           checkDate.getUTCFullYear() !== year ||
@@ -1333,7 +1380,7 @@
         }
 
         if (Number.isNaN(birthLat) || Number.isNaN(birthLon)) {
-          throw new Error('Lütfen geçerli Enlem ve Boylam giriniz veya "Koordinatları Bul" butonunu kullanınız.');
+          throw new Error('Doğum yeri koordinatları bulunamadı. Lütfen geçerli bir yer adı yazınız veya Enlem/Boylam değerlerini elle giriniz.');
         }
         if (birthLat < -90 || birthLat > 90 || birthLon < -180 || birthLon > 180 ||
             relocLat < -90 || relocLat > 90 || relocLon < -180 || relocLon > 180) {
@@ -1390,7 +1437,6 @@
               place: currentPlace,
               latitude: relocLat,
               longitude: relocLon,
-              // Düzeltme #5: Tarih değiştirme çizgisi (±180°) için en kısa yay farkı
               longitudeDifferenceDeg: Number(shortestArc(birthLon, relocLon).toFixed(4))
             }
           },
@@ -1602,28 +1648,22 @@
           }
         });
 
-        document.getElementById('btnFindBirthCoords').addEventListener('click', () => {
-          fetchCoordinates(
-            document.getElementById('birthPlace').value,
-            'birthLat', 'birthLon', 'birthGeoSpinner', 'Doğum Yeri'
-          );
-        });
+        // Doğum Yeri ve Relokasyon için otomatik koordinat tespiti
+        attachAutoGeocode('birthPlace', 'birthLat', 'birthLon', 'birthGeoSpinner', 'Doğum Yeri');
+        attachAutoGeocode('currentPlace', 'relocLat', 'relocLon', 'relocGeoSpinner', 'Relokasyon');
 
-        document.getElementById('btnFindRelocCoords').addEventListener('click', () => {
-          fetchCoordinates(
-            document.getElementById('currentPlace').value,
-            'relocLat', 'relocLon', 'relocGeoSpinner', 'Relokasyon'
-          );
-        });
-
-        document.getElementById('astroForm').addEventListener('submit', (e) => {
+        document.getElementById('astroForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const btn = document.getElementById('btnCalculateAndAnalyze');
+          btn.disabled = true;
           try {
-            calculateAndRenderChart();
+            await calculateAndRenderChart();
             document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
             showStatus('✨ Kişiye özel harita ve 6 bölümlük detaylı analiz başarıyla oluşturuldu.', 'success');
           } catch (err) {
             showStatus(err.message, 'error');
+          } finally {
+            btn.disabled = false;
           }
         });
 
