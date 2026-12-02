@@ -255,4 +255,1382 @@
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-purple-600 p-[1.5px] shadow-lg shadow-amber-500/20 flex-shrink-0">
           <div class="w-full h-full bg-[#161a38] rounded-2xl flex items-center justify-center text-amber-400">
-            <svg class="w-6 h-6 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" viewBox="0 0 24 24" fill="none" stroke="currentColor
+            <svg class="w-6 h-6 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="url(#boltGrad)" stroke="#facc15" stroke-width="1.2"/>
+              <circle cx="18" cy="4" r="1.5" fill="#fde047" stroke="none"/>
+              <defs>
+                <linearGradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text">
+            YILDIRIM ASTRA
+          </h1>
+          <p class="text-xs text-slate-300 font-medium">
+            Helenistik, Uranyen (Kozmobiyoloji), Medikal &amp; Karmik Master Natal Analiz Sistemi
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-slate-300">
+        <span class="px-2.5 py-1 rounded-full bg-slate-900/60 border border-amber-500/30 text-amber-300 text-[11px]">
+          Astronomy Engine v2.1.19
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-slate-900/60 border border-emerald-500/40 text-emerald-300 text-[11px] font-medium">
+          Dahili Sentez Motoru v3.1 (API Gerekmez)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+
+    <!-- 1. KULLANICI GİRİŞ FORMU -->
+    <section class="cosmic-card rounded-2xl p-5 sm:p-7 no-print">
+      <div class="border-b border-amber-500/20 pb-4 mb-5">
+        <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text flex items-center gap-2">
+          <span>⚡</span> Doğum Haritası Bilgileri
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Doğum tarihi, saati ve yerinizi girerek size özel derinlemesine natal analizi oluşturun.
+        </p>
+      </div>
+
+      <form id="astroForm" class="space-y-5" onsubmit="return false;">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-4">
+            <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              1. Ad Soyad <span class="text-slate-400 font-normal">(Opsiyonel)</span>
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Adınız ve Soyadınız"
+              class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
+            />
+          </div>
+
+          <div class="md:col-span-5">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              2. Doğum Tarihi <span class="text-slate-300 font-normal">(Gün / Ay / Yıl)</span>
+            </label>
+            <div class="grid grid-cols-12 gap-1.5">
+              <input
+                type="number"
+                id="birthDay"
+                min="1"
+                max="31"
+                placeholder="GG"
+                title="Gün (1-31)"
+                class="col-span-3 w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-1.5 py-2.5 text-sm font-mono text-center text-slate-100 placeholder-slate-400 gold-border-glow"
+              />
+              <select
+                id="birthMonth"
+                title="Ay Seçiniz"
+                class="col-span-5 min-w-[95px] w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-1 py-2.5 text-xs sm:text-sm text-slate-100 gold-border-glow"
+              >
+                <option value="" disabled selected>Ay Seçiniz</option>
+                <option value="1">01 - Ocak</option>
+                <option value="2">02 - Şubat</option>
+                <option value="3">03 - Mart</option>
+                <option value="4">04 - Nisan</option>
+                <option value="5">05 - Mayıs</option>
+                <option value="6">06 - Haziran</option>
+                <option value="7">07 - Temmuz</option>
+                <option value="8">08 - Ağustos</option>
+                <option value="9">09 - Eylül</option>
+                <option value="10">10 - Ekim</option>
+                <option value="11">11 - Kasım</option>
+                <option value="12">12 - Aralık</option>
+              </select>
+              <input
+                type="number"
+                id="birthYear"
+                min="1900"
+                max="2100"
+                placeholder="YYYY"
+                title="Yıl (Örn: 1995)"
+                class="col-span-4 w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-1.5 py-2.5 text-sm font-mono text-center text-slate-100 placeholder-slate-400 gold-border-glow"
+              />
+            </div>
+          </div>
+
+          <div class="md:col-span-3">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              3. Doğum Saati <span class="text-slate-300 font-normal">(SS : DD)</span>
+            </label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input
+                type="number"
+                id="birthHour"
+                min="0"
+                max="23"
+                placeholder="SS"
+                title="Saat (0-23)"
+                class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-2.5 py-2.5 text-sm font-mono text-center text-slate-100 placeholder-slate-400 gold-border-glow"
+              />
+              <input
+                type="number"
+                id="birthMinute"
+                min="0"
+                max="59"
+                placeholder="DD"
+                title="Dakika (0-59)"
+                class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-2.5 py-2.5 text-sm font-mono text-center text-slate-100 placeholder-slate-400 gold-border-glow"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Saat Dilimi -->
+        <div class="rounded-xl bg-[#131838]/70 border border-amber-500/20 p-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2">
+            <label for="tzOffset" class="block text-xs font-semibold uppercase tracking-wider text-amber-300">
+              Saat Dilimi (UTC/GMT)
+            </label>
+            <button
+              type="button"
+              id="btnAutoDetectTz"
+              class="self-start sm:self-auto text-xs font-mono text-sky-300 hover:text-amber-300 flex items-center gap-1 transition-colors"
+            >
+              <span>⟳</span> <span class="underline">Tarihe Göre Otomatik Tespit Et</span>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select
+              id="tzOffset"
+              title="Saat Dilimi Seçimi"
+              class="w-full flex-1 rounded-xl bg-[#171d42]/90 border border-amber-500/30 px-3 py-2.5 text-xs sm:text-sm font-mono text-amber-300 gold-border-glow truncate"
+            >
+              <option value="auto" selected>Otomatik Tespit Et (Tarihe Göre Türkiye Saat Dilimi)</option>
+              <option value="2">GMT+2 (Türkiye Standart Kış Saati - 2016 Öncesi Kış Ayları)</option>
+              <option value="3">GMT+3 (Türkiye Yaz Saati / 2016 Sonrası Sabit Saat)</option>
+              <option value="1">GMT+1 (Avrupa Kış / Eski Uygulamalar)</option>
+              <option value="4">GMT+4 (İleri Yaz Saati - 1940'lar/70'ler Bazı Dönemler)</option>
+              <option value="manual">Manuel Giriş</option>
+            </select>
+
+            <div id="manualTzWrapper" class="hidden sm:w-28">
+              <input
+                type="number"
+                id="manualTzInput"
+                step="0.5"
+                min="-12"
+                max="14"
+                placeholder="UTC± (Örn: 2)"
+                class="w-full rounded-xl bg-[#171d42]/90 border border-amber-400/60 px-2 py-2.5 text-xs font-mono text-center text-amber-300 gold-border-glow"
+              />
+            </div>
+          </div>
+          <div id="tzFeedbackBox" class="hidden mt-2.5 rounded-lg px-3 py-2 text-xs leading-relaxed border"></div>
+        </div>
+
+        <!-- 4. Doğum Yeri & Koordinatlar -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-6">
+            <label for="birthPlace" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              4. Doğum Yeri <span class="text-slate-300 font-normal">(İl, İlçe, Mahalle)</span>
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="text"
+                id="birthPlace"
+                placeholder="Örn: İl, İlçe, Mahalle"
+                class="w-full flex-1 rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
+              />
+              <button
+                type="button"
+                id="btnFindBirthCoords"
+                class="btn-cosmic w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center justify-center gap-1.5"
+              >
+                <span id="birthGeoSpinner" class="hidden animate-spin">◌</span>
+                <span>📍 Koordinatları Bul</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="birthLat" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              5a. Doğum Enlemi <span class="text-slate-300 font-normal">(Lat)</span>
+            </label>
+            <input
+              type="number"
+              id="birthLat"
+              step="any"
+              placeholder="Örn: 38.4237"
+              class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3 py-2.5 text-sm font-mono text-slate-100 placeholder-slate-400 gold-border-glow"
+            />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="birthLon" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+              5b. Doğum Boylamı <span class="text-slate-300 font-normal">(Lon)</span>
+            </label>
+            <input
+              type="number"
+              id="birthLon"
+              step="any"
+              placeholder="Örn: 27.1428"
+              class="w-full rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3 py-2.5 text-sm font-mono text-slate-100 placeholder-slate-400 gold-border-glow"
+            />
+          </div>
+        </div>
+
+        <!-- 6. Şu Anki Yaşam Yeri (Relokasyon) -->
+        <div class="pt-3 border-t border-slate-700/60">
+          <label for="currentPlace" class="block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1.5">
+            6. Şu Anki Yaşam Yeri <span class="text-slate-300 font-normal">(Relokasyon / Yer Değişimi Analizi İçin)</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="text"
+              id="currentPlace"
+              placeholder="Örn: İzmir, Menemen"
+              class="w-full flex-1 rounded-xl bg-[#171d42]/80 border border-amber-500/30 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-400 gold-border-glow"
+            />
+            <button
+              type="button"
+              id="btnFindRelocCoords"
+              class="btn-cosmic w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center justify-center gap-1"
+            >
+              <span id="relocGeoSpinner" class="hidden animate-spin">◌</span>
+              <span>🧭 Relokasyon Bul</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+            <div class="flex items-center gap-2 bg-[#121633]/90 border border-slate-700/60 rounded-xl px-3 py-2">
+              <span class="text-xs text-slate-300 whitespace-nowrap">Relok. Enlem:</span>
+              <input
+                type="number"
+                id="relocLat"
+                step="any"
+                placeholder="Enlem (Örn: 38.60)"
+                class="w-full bg-transparent text-xs font-mono text-sky-300 placeholder-slate-500 focus:outline-none"
+              />
+            </div>
+            <div class="flex items-center gap-2 bg-[#121633]/90 border border-slate-700/60 rounded-xl px-3 py-2">
+              <span class="text-xs text-slate-300 whitespace-nowrap">Relok. Boylam:</span>
+              <input
+                type="number"
+                id="relocLon"
+                step="any"
+                placeholder="Boylam (Örn: 27.06)"
+                class="w-full bg-transparent text-xs font-mono text-sky-300 placeholder-slate-500 focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="statusAlert" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+
+        <div class="pt-3 border-t border-amber-500/20 flex flex-col sm:flex-row justify-end gap-3">
+          <button
+            type="submit"
+            id="btnCalculateAndAnalyze"
+            class="btn-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-lg"
+          >
+            <span>✨</span> Haritayı Hesapla &amp; Kişiye Özel Analizi Üret
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SONUÇLAR ALANI -->
+    <div id="resultsContainer" class="hidden space-y-6">
+
+      <section class="cosmic-card rounded-2xl p-4 sm:p-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="summaryCardsGrid"></div>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 cosmic-card rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center">
+          <div class="w-full flex items-center justify-between mb-2">
+            <h3 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">
+              ☸ Ekliptik Zodyak &amp; Ev Çarkı
+            </h3>
+            <span id="wheelAscMcBadge" class="text-[11px] font-mono text-slate-300"></span>
+          </div>
+          <div id="natalWheelContainer" class="w-full max-w-[340px] aspect-square flex items-center justify-center"></div>
+        </div>
+
+        <div class="lg:col-span-7 cosmic-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3 border-b border-amber-500/20 pb-2">
+            <h3 class="font-display text-sm sm:text-base font-bold gold-gradient-text">
+              🪐 Gezegenlerin ve Evlerin Özet Yerleşimi
+            </h3>
+            <span id="houseSystemBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-900/60 text-amber-300 border border-amber-500/20">
+              Tropikal Zodyak
+            </span>
+          </div>
+
+          <div class="overflow-x-auto w-full rounded-xl border border-slate-700/60">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-amber-500/30 text-amber-300 bg-[#121633]">
+                  <th class="py-2.5 px-3">Gök Cismi</th>
+                  <th class="py-2.5 px-3">Burç &amp; Derece</th>
+                  <th class="py-2.5 px-3">Bulunduğu Ev</th>
+                  <th class="py-2.5 px-3">Durum (Hız / Rx)</th>
+                </tr>
+              </thead>
+              <tbody id="cleanSummaryTableBody" class="divide-y divide-slate-800 font-mono"></tbody>
+            </table>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-800/80">
+            <details class="group">
+              <summary class="cursor-pointer text-xs font-mono text-amber-300/80 hover:text-amber-200 flex items-center justify-between select-none py-1">
+                <span>📐 İleri Seviye Astronomik Verileri Göster (12 Ev, Asaletler, İkincil İlerletimler)</span>
+                <span class="group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="mt-3 space-y-4">
+                <div class="overflow-x-auto w-full rounded-lg border border-slate-800">
+                  <table class="w-full text-left text-[11px] font-mono">
+                    <thead class="bg-slate-900 text-amber-300">
+                      <tr>
+                        <th class="p-2">Ev</th>
+                        <th class="p-2">Natal Giriş</th>
+                        <th class="p-2">Yönetici</th>
+                        <th class="p-2">Relokasyon Girişi</th>
+                        <th class="p-2">Kayma (Δ°)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="housesSubTableBody" class="divide-y divide-slate-800"></tbody>
+                  </table>
+                </div>
+
+                <div id="advancedSubDetails" class="p-3 rounded-lg bg-slate-950/70 border border-slate-800 text-xs text-slate-300 space-y-1"></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cosmic-card rounded-2xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold gold-gradient-text flex items-center gap-2">
+              <span>📜</span> Kişiye Özel Doğum Haritası Analizi
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Ağır teknik terimlerden uzak, doğrudan karakterinize ve hayatınıza dokunan 6 bölümlük özgün rehber.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 no-print">
+            <button
+              type="button"
+              id="btnDownloadMarkdown"
+              class="btn-cosmic px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"
+            >
+              <span>⬇️</span> Markdown İndir
+            </button>
+            <button
+              type="button"
+              id="btnPrintPdf"
+              class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"
+            >
+              <span>🖨️</span> Yazdır / PDF
+            </button>
+          </div>
+        </div>
+
+        <article id="aiReportContent" class="astro-prose"></article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 border-t border-slate-800/80 no-print">
+    YILDIRIM ASTRA • Master Seviye Profesyonel Astroloji Sistemi • Astronomy Engine v2.1.19
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT HESAPLAMA & ÖZGÜN ANALİZ MOTORU (v3.1 - Hata Düzeltmeli)       -->
+  <!-- ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const ZODIAC_SIGNS = [
+        { index: 0, name: 'Koç', latin: 'Aries', symbol: '♈', element: 'Ateş', modality: 'Öncü', ruler: 'Mars' },
+        { index: 1, name: 'Boğa', latin: 'Taurus', symbol: '♉', element: 'Toprak', modality: 'Sabit', ruler: 'Venüs' },
+        { index: 2, name: 'İkizler', latin: 'Gemini', symbol: '♊', element: 'Hava', modality: 'Değişken', ruler: 'Merkür' },
+        { index: 3, name: 'Yengeç', latin: 'Cancer', symbol: '♋', element: 'Su', modality: 'Öncü', ruler: 'Ay' },
+        { index: 4, name: 'Aslan', latin: 'Leo', symbol: '♌', element: 'Ateş', modality: 'Sabit', ruler: 'Güneş' },
+        { index: 5, name: 'Başak', latin: 'Virgo', symbol: '♍', element: 'Toprak', modality: 'Değişken', ruler: 'Merkür' },
+        { index: 6, name: 'Terazi', latin: 'Libra', symbol: '♎', element: 'Hava', modality: 'Öncü', ruler: 'Venüs' },
+        { index: 7, name: 'Akrep', latin: 'Scorpio', symbol: '♏', element: 'Su', modality: 'Sabit', ruler: 'Mars' },
+        { index: 8, name: 'Yay', latin: 'Sagittarius', symbol: '♐', element: 'Ateş', modality: 'Değişken', ruler: 'Jüpiter' },
+        { index: 9, name: 'Oğlak', latin: 'Capricorn', symbol: '♑', element: 'Toprak', modality: 'Öncü', ruler: 'Satürn' },
+        { index: 10, name: 'Kova', latin: 'Aquarius', symbol: '♒', element: 'Hava', modality: 'Sabit', ruler: 'Satürn' },
+        { index: 11, name: 'Balık', latin: 'Pisces', symbol: '♓', element: 'Su', modality: 'Değişken', ruler: 'Jüpiter' }
+      ];
+
+      const PLANET_DEFINITIONS = [
+        { key: 'Sun', name: 'Güneş', symbol: '☉' },
+        { key: 'Moon', name: 'Ay', symbol: '☽' },
+        { key: 'Mercury', name: 'Merkür', symbol: '☿' },
+        { key: 'Venus', name: 'Venüs', symbol: '♀' },
+        { key: 'Mars', name: 'Mars', symbol: '♂' },
+        { key: 'Jupiter', name: 'Jüpiter', symbol: '♃' },
+        { key: 'Saturn', name: 'Satürn', symbol: '♄' },
+        { key: 'Uranus', name: 'Uranüs', symbol: '♅' },
+        { key: 'Neptune', name: 'Neptün', symbol: '♆' },
+        { key: 'Pluto', name: 'Plüton', symbol: '♇' }
+      ];
+
+      const SIGN_PROFILES = {
+        'Koç': {
+          kimlik: 'Öncü, cesur, dolaysız ve engelleri doğrudan aşmaya odaklı bir iradeye sahipsiniz. Başkalarının cesaret edemediği girişimlerde ilk kıvılcımı çakmaktan çekinmezsiniz.',
+          guclulukler: 'Hızlı refleksler, yüksek motivasyon, risk alabilme ve liderlik kabiliyeti.',
+          golgeler: 'Sabırsızlık, çabuk öfkelenme ve uzun vadeli detaylarda çabuk sıkılma.',
+          duygu: 'Duygularınızı filtrelemeden, anında ve tutkuyla dışa vurursunuz; kırgınlıkları uzatmaz ama o an fırtına koparırsınız.',
+          zihin: 'Dolambaçsız, hızlı neticeye giden ve aksiyon odaklı bir zihin. Teoride boğulmak yerine "uygula ve gör" mantığı baskındır.',
+          para: 'Parayı bir birikim takıntısından ziyade yeni hedefleri ve bağımsızlığı finanse eden bir yakıt olarak görürsünüz; harcamalarınız bazen dürtüsel olabilir.',
+          iliski: 'İlişkilerde samimiyet, dürüstlük ve dinamizm ararsınız. Pasif-agresif oyunlardan ve aşırı kuralcılıktan hızla uzaklaşırsınız.',
+          evHuzuru: 'Kendi kurallarınızı koyabildiğiniz, kimsenin alanınıza müdahale etmediği özgür ve enerjik bir yaşam alanı istersiniz.',
+          saglik: 'Baş ve yüz bölgesi, tansiyon, migren ve fiziksel aşırı zorlanmalara bağlı kas spazmları.'
+        },
+        'Boğa': {
+          kimlik: 'Sağlamcı, sabırlı, huzur odaklı ve elle tutulur somut değerler üretmekte usta bir karaktere sahipsiniz. Hayatınızda kaos yerine öngörülebilir bir istikrar ararsınız.',
+          guclulukler: 'Metanet, sarsılmaz güvenilirlik, sadakat ve finansal kaynakları büyütme becerisi.',
+          golgeler: 'Değişime aşırı direnç, inatçılık ve konfor alanına saplanıp kalma eğilimi.',
+          duygu: 'Duygusal güvenliğinizi huzurlu bir çevre, sadakat ve fiziksel temas üzerinden kurarsınız; kolay güvenmez ama güvendiğinizde bırakmazsınız.',
+          zihin: 'Metodik, sindirerek öğrenen, mantığını pratik fayda süzgecinden geçiren bir kafa yapısı.',
+          para: 'Maddi güvence sizin için hayati bir kalkan gibidir. Toprak, gayrimenkul ve somut varlıklar biriktirmekte son derece yeteneklisinizdir.',
+          iliski: 'Güvenilirlik, huzur ve koşulsuz dürüstlük en büyük şartınızdır. Çalkantılı, güvensiz veya dengesiz tavırlar sizi hızla soğutur.',
+          evHuzuru: 'Konforlu mobilyalar, lezzetli yemekler, doğayla temas ve sessiz bir sığınak.',
+          saglik: 'Boğaz, ses telleri, tiroid bezi ve hareketsizliğe bağlı boyun omur gerginlikleri.'
+        },
+        'İkizler': {
+          kimlik: 'Çok yönlü, zihinsel merakı yüksek, esnek ve bilgi akışını hayatının merkezine alan kıvrak bir zekaya sahipsiniz. Tekdüzelik sizin en büyük kabusunuzdur.',
+          guclulukler: 'Hızlı öğrenme, etkileyici iletişim, kriz anlarında zihinsel alternatifler üretebilme.',
+          golgeler: 'Aşırı dağılma, odaklanma güçlüğü ve yüzeyselleşme riski.',
+          duygu: 'Duygularınızı anlamlandırmak için önce konuşmanız ve mantığa büründürmeniz gerekir; hislerinizi analiz edersiniz.',
+          zihin: 'Aynı anda birden fazla konuyu düşünebilen, dijital sistemlere, yazmaya ve araştırmaya son derece yatkın bir entelektüel yapı.',
+          para: 'Farklı gelir kapıları yaratmakta ustasınızdır; ancak para elinizden hızla akabilir, ticari zekanız yüksektir.',
+          iliski: 'Zihinsel uyum ve sohbet edemediğiniz birine aşık olmanız neredeyse imkansızdır. Espri anlayışı ve özgürlük şarttır.',
+          evHuzuru: 'Kitaplarla, teknolojik cihazlarla dolu, sürekli değişen ve hava alan ferah bir mekan.',
+          saglik: 'Akciğerler, solunum yolları, eller, kollar ve sinir sisteminin aşırı uyarılması.'
+        },
+        'Yengeç': {
+          kimlik: 'Koruyucu, derin sezgili, ailesine ve köklerine bağlı, insan sarrafı bir ruha sahipsiniz. Çevrenizdekilerin hislerini daha onlar söylemeden sezersiniz.',
+          guclulukler: 'Muazzam bir empati, sevdiklerini koruma gücü, güçlü hafıza ve vefa duygusu.',
+          golgeler: 'Aşırı alınganlık, kabuğuna çekilme ve geçmişin kırgınlıklarını kolay kolay unutamama.',
+          duygu: 'Duygularınız bir deniz gibi dalgalıdır; güven duyduğunuzda dünyanın en fedakar ve şefkatli insanı olursunuz.',
+          zihin: 'Mantıktan ziyade sezgilerle ve geçmiş deneyimlerin süzgeciyle düşünen, fotoğrafik hafızalı bir zihin.',
+          para: 'Gelecekte sevdiklerinizi güvenceye almak için birikim yaparsınız; ev ve mülk sahibi olmak için büyük fedakarlıklar yapabilirsiniz.',
+          iliski: 'Köklenmek, aidiyet hissetmek ve bir aile kurmak istersiniz. Şefkatsiz ve ilgisiz tavırlar sizi derin yaralar.',
+          evHuzuru: 'Sıcak, mutfağı bereketli, anıların ve aile bağlarının korunduğu korunaklı bir kale.',
+          saglik: 'Mide, sindirim sistemi, göğüs bölgesi ve strese bağlı psikosomatik mide asit dengesi.'
+        },
+        'Aslan': {
+          kimlik: 'Özgüveni yüksek, cömert, sahnede olmayı ve saygı görmeyi seven asil bir duruşa sahipsiniz. Yaptığınız her işe kendi imzanızı ve prestijinizi katmak istersiniz.',
+          guclulukler: 'Doğal karizma, ilham verme gücü, cömertlik ve zorluklar karşısında dik durabilme.',
+          golgeler: 'Gurur kırıklıklarına aşırı tepki verme, eleştiriye kapalılık ve buyurganlık.',
+          duygu: 'Büyük jestlerle, yürekten ve sıcak seversiniz; ancak saygı görmediğinizi hissettiğiniz an kapıları çarparsınız.',
+          zihin: 'Geniş açıdan bakan, vizyoner, yaratıcı projelere odaklı ve iddialı bir düşünce yapısı.',
+          para: 'Parayı kaliteli yaşamak, prestij kazanmak ve sevdiklerine lüks ikramlarda bulunmak için araç görürsünüz; kazanma hırsınız yüksektir.',
+          iliski: 'Partnerinizle gurur duymak, takdir edilmek ve sadakat görmek istersiniz. Sıradanlık size göre değildir.',
+          evHuzuru: 'Geniş, aydınlık, estetik detayları olan ve misafir ağırlamaktan keyif aldığınız bir yaşam alanı.',
+          saglik: 'Kalp, omurga, sırt bölgesi ve aşırı strese bağlı dolaşım gerilimleri.'
+        },
+        'Başak': {
+          kimlik: 'Titiz, analitik, detaycı, fayda üretmeye ve sistemleri kusursuz çalıştırmaya odaklı bir yapınız vardır. Dağınıklığı ve liyakatsizliği hızla teşhis edersiniz.',
+          guclulukler: 'Problem çözme ustalığı, disiplin, pratik zanaat becerisi ve güvenilirlik.',
+          golgeler: 'Aşırı eleştirellik, mükemmeliyetçilik takıntısı ve kendi kendine yetersizlik yükleme.',
+          duygu: 'Sevgisini süslü sözlerle değil, karşınızdakinin hayatını kolaylaştırarak, ona hizmet ederek gösterirsiniz.',
+          zihin: 'Adeta bir denetmen gibi çalışan, en küçük hatayı yakalayan, metodik ve sistem kurucu bir kafa.',
+          para: 'Her kuruşun hesabını bilen, israftan nefret eden, bütçesini planlı yöneten sağlam bir finansal disiplin.',
+          iliski: 'Sorumluluk sahibi, aklı başında, hayatı birlikte organize edebileceğiniz güvenilir bir ortak ararsınız.',
+          evHuzuru: 'Her şeyin yerli yerinde olduğu, tertemiz, sade, düzenli ve işlevsel bir ev ortamı.',
+          saglik: 'Bağırsaklar, sindirim enzimleri, kaygıya bağlı karın spazmları ve sinirsel yorgunluk.'
+        },
+        'Terazi': {
+          kimlik: 'Diplomatik, estetik zevki yüksek, adalete ve uzlaşıya önem veren zarif bir karaktersiniz. Kabalıktan ve haksızlıktan derinden rahatsız olursunuz.',
+          guclulukler: 'Arabuluculuk yeteneği, estetik kavrayış, sosyal zarafet ve tarafsız muhakeme.',
+          golgeler: 'Kararsızlık, çatışmadan kaçmak için kendi isteklerini bastırma ve onay bağımlılığı.',
+          duygu: 'Duygusal dengenizi ikili ilişkiler üzerinden kurarsınız; tek başına kalmaktansa uyumlu bir partnerle hayatı paylaşmak istersiniz.',
+          zihin: 'Madalyonun daima iki yüzünü tartan, kıyaslayan, objektif ve hukuksal bir düşünce tarzı.',
+          para: 'Parayı estetik, sanat, şık giyim ve sosyal ortamlara harcamaktan keyif alırsınız; ortaklı gelirlerde başarılısınızdır.',
+          iliski: 'Romantizm, nezaket, karşılıklı saygı ve zarafet ararsınız. Kaba saba tavırlar aşkınızı anında bitirir.',
+          evHuzuru: 'Şık tablolar, yumuşak renkler, simetrik dekorasyon ve mutlak huzur barındıran bir atmosfer.',
+          saglik: 'Böbrekler, bel bölgesi, sıvı dengesi ve hormonal hassasiyetler.'
+        },
+        'Akrep': {
+          kimlik: 'Derin, tutkulu, ketum, krizleri güce dönüştürme ustası ve psişik radarları çok açık bir karaktersiniz. Bir şeyin özüne inmeden asla tatmin olmazsınız.',
+          guclulukler: 'Sarsılmaz irade, sezgisel dedektiflik, psikolojik dayanıklılık ve küllerinden doğma gücü.',
+          golgeler: 'Kuşkuculuk, kıskançlık, affetmekte zorlanma ve her şeyi kontrol etme arzusu.',
+          duygu: 'Duygularınız ya hep ya hiçtir; yüzeyde sakin görünürken derinde okyanuslar kaynar. Tam teslimiyet veya tam mesafe.',
+          zihin: 'Görünmeyenin arkasındaki gizli motivasyonu sezen, stratejik, araştırmacı ve odaklandığı konuyu söken bir kafa.',
+          para: 'Büyük krizleri yönetmekte, yatırımları dönüştürmekte ve gizli fırsatları görmekte ustasınızdır; finansal zekanız krizlerde parlar.',
+          iliski: 'Ruhsal çıplaklık, mutlak dürüstlük ve sarsılmaz sadakat ararsınız. Yalanı veya ihaneti asla unutmazsınız.',
+          evHuzuru: 'Mahremiyetin korunduğu, dışarıya kapalı, loş, kendi derinliğinize çekilebildiğiniz güvenli bir sığınak.',
+          saglik: 'Üreme organları, boşaltım sistemi ve bastırılmış öfkeye bağlı hücresel stres.'
+        },
+        'Yay': {
+          kimlik: 'Özgür ruhlu, vizyoner, felsefi derinliği olan ve ufukların ötesini keşfetmeye meraklı coşkulu bir karaktersiniz. Sınırlandırılmaktan nefret edersiniz.',
+          guclulukler: 'İyimserlik, geniş vizyon, dürüstlük, yabancı kültürleri ve yeni bilgileri hızla kavrama.',
+          golgeler: 'Aşırı fanatizm, patavatsızlık, yerine getiremeyeceği sözler verme ve detayları gözden kaçırma.',
+          duygu: 'Duygularınızı neşeyle, açık sözlülükle ve cömertçe paylaşırsınız; drama içinde boğulmaktan hızla kaçarsınız.',
+          zihin: 'Büyük resmi gören, felsefi, sentez yapabilen ve uluslararası konulara yatkın entelektüel bir zihin.',
+          para: 'Parayı seyahat etmek, eğitim almak ve dünyayı deneyimlemek için araç görürsünüz; şans faktörünüz yüksektir.',
+          iliski: 'Sizi kısıtlamayan, birlikte seyahat edebileceğiniz, hayat görüşünüzü genişleten bir yol arkadaşı ararsınız.',
+          evHuzuru: 'Farklı kültürlerden objeler, geniş pencereler, ferahlık ve her an yola çıkmaya hazır bir enerji.',
+          saglik: 'Karaciğer, kalçalar, uyluk kemikleri ve aşırı tüketimden kaynaklanan metabolik hassasiyetler.'
+        },
+        'Oğlak': {
+          kimlik: 'Disiplinli, sorumluluk sahibi, zamanı yönetebilen ve başarı basamaklarını sabırla tırmanan bilge bir inşaatçısınız. Zor şartlar sizi yıldırmaz, biler.',
+          guclulukler: 'Metanet, stratejik planlama, ciddiyet, kurumsal ustalık ve yüksek güvenilirlik.',
+          golgeler: 'Aşırı katılık, duyguları bastırma, karamsarlık ve her şeyi sadece görev gibi görme.',
+          duygu: 'Duygularını kolay belli etmez; sevgisini sadakatle, zor günde yanında durarak ve maddi güvence sunarak kanıtlar.',
+          zihin: 'Mantıklı, pragmatik, sonuca odaklı, laf kalabalığından nefret eden ve gerçekçi düşünen bir kafa.',
+          para: 'Parayı çok planlı yönetir; uzun vadeli, risksiz ve kalıcı yatırımlarla (gayrimenkul, altın, köklü şirketler) servet inşa eder.',
+          iliski: 'Olgunluk, saygı, toplumsal duruş ve ciddiyet ararsınız. Boş vaatlerde bulunan insanlara tahammülünüz yoktur.',
+          evHuzuru: 'Geleneksel, sağlam taş/ahşap detaylar, düzenli ve çalışma disiplinini destekleyen sessiz bir ortam.',
+          saglik: 'Kemikler, iskelet sistemi, dişler, dizler ve aşırı yüklenmeye bağlı kronik yorgunluk.'
+        },
+        'Kova': {
+          kimlik: 'Özgün, yenilikçi, bağımsızlığına düşkün, hümanist ve geleceğin teknolojilerine açık sıra dışı bir vizyonersiniz. Toplumun kalıplarına uymak yerine kendi doğrunuzla yürürsünüz.',
+          guclulukler: 'Orijinal fikirler, tarafsız muhakeme, dost canlısı doğa ve toplumsal/teknolojik deha.',
+          golgeler: 'Aşırı mesafe, duygusal soğukluk, ukalalık ve geleneksel kuralları tamamen hiçe sayma.',
+          duygu: 'Duygularını akıl süzgecinden geçirir; dramatik hesaplaşmalardan kaçar, özgürlüğüne müdahale edildiğinde buz keser.',
+          zihin: 'Sıra dışı bağlantılar kuran, kodlama/yazılım ve dijital sistemlere çok yatkın, bilimsel ve devrimci bir akıl.',
+          para: 'Parayı sıra dışı fikirlerle, teknoloji veya kolektif projelerle kazanır; parayı bağımsızlığının güvencesi olarak tutar.',
+          iliski: 'Önce en yakın dost olabilmeli, fikirlerinizi özgürce tartışabilmelisiniz. Kıskançlık ve baskı ilişkiyi bitirir.',
+          evHuzuru: 'Teknolojik aletlerle donatılmış, ferah, modern ve dostlarını rahatça ağırlayabildiği özgür bir mekan.',
+          saglik: 'Dolaşım sistemi, kaval kemikleri, varisler ve sinirsel gerginlikler.'
+        },
+        'Balık': {
+          kimlik: 'Sezgileri sınırsız, hayal gücü geniş, merhametli ve evrensel bir bağ hisseden mistik bir ruhsunuz. Mantığın bittiği yerde sizin sezgileriniz devreye girer.',
+          guclulukler: 'Sanatsal ilham, sınırsız empati, manevi derinlik ve fedakarlık kabiliyeti.',
+          golgeler: 'Gerçeklerden kaçış, sınır koyamama, kurban psikolojisine girme ve dağınıklık.',
+          duygu: 'Duyguları bir sünger gibi emer; karşınızdakinin acısını kendi acınız gibi hissedersiniz.',
+          zihin: 'Doğrusal mantık yerine vizyonlarla, sezgilerle ve rüyalarla düşünen büyüleyici bir yaratıcı zeka.',
+          para: 'Paraya tapmazsınız; ancak manevi amaçlar veya sanatsal projeler için kaynak bulmakta ilahi bir şansınız vardır.',
+          iliski: 'Ruh eşi bağlantısı, koşulsuz sevgi ve şiirsel bir romantizm ararsınız. Bencil insanlar enerjinizi tüketebilir.',
+          evHuzuru: 'Müzik, mumlar, su sesleri ve dinlendirici detaylarla dolu masalsı ve dingin bir yuva.',
+          saglik: 'Ayaklar, lenf sistemi, alerjiler ve bağışıklık sisteminin duygusal duruma aşırı duyarlılığı.'
+        }
+      };
+
+      const DEG2RAD = Math.PI / 180;
+      const RAD2DEG = 180 / Math.PI;
+
+      function norm360(deg) { return ((deg % 360) + 360) % 360; }
+      function shortestArc(deg1, deg2) { return ((deg2 - deg1 + 540) % 360) - 180; }
+
+      function firstSentence(text) {
+        if (!text) return '';
+        const idx = text.indexOf('.');
+        return idx !== -1 ? text.slice(0, idx) : text;
+      }
+
+      // Düzeltme #3: 30°00' taşmasını önleyen tam dakika bazlı burç/derece hesabı
+      function getSignDetails(elon) {
+        const normalized = norm360(elon);
+        const totalMinutesAll = Math.round(normalized * 60) % (360 * 60);
+        const signIndex = Math.floor(totalMinutesAll / (30 * 60)) % 12;
+        const minsInSign = totalMinutesAll % (30 * 60);
+        const d = Math.floor(minsInSign / 60);
+        const m = minsInSign % 60;
+        const sign = ZODIAC_SIGNS[signIndex];
+        const formattedDM = `${String(d).padStart(2, '0')}°${String(m).padStart(2, '0')}'`;
+
+        return {
+          longitude: Number(normalized.toFixed(4)),
+          signIndex,
+          signName: sign.name,
+          signSymbol: sign.symbol,
+          element: sign.element,
+          modality: sign.modality,
+          ruler: sign.ruler,
+          degreeInSign: Number((minsInSign / 60).toFixed(4)),
+          formattedDM,
+          formattedShort: `${formattedDM} ${sign.symbol} ${sign.name}`
+        };
+      }
+
+      function getTrueObliquity(exactUtcDate) {
+        if (typeof Astronomy !== 'undefined' && typeof Astronomy.e_tilt === 'function') {
+          const astroTime = Astronomy.MakeTime(exactUtcDate);
+          const tilt = Astronomy.e_tilt(astroTime);
+          if (tilt && typeof tilt.tobl === 'number') return tilt.tobl;
+        }
+        const jd = exactUtcDate.getTime() / 86400000 + 2440587.5;
+        const T = (jd - 2451545.0) / 36525.0;
+        return 23.43929111 - 0.013004167 * T;
+      }
+
+      function getPlanetEclipticPosition(bodyKey, exactUtcDate) {
+        if (bodyKey === 'Sun') {
+          const sunPos = Astronomy.SunPosition(exactUtcDate);
+          return { elon: norm360(sunPos.elon), elat: sunPos.elat };
+        }
+        const body = Astronomy.Body[bodyKey];
+        const geoVec = Astronomy.GeoVector(body, exactUtcDate, true);
+        const ecl = Astronomy.Ecliptic(geoVec);
+        return { elon: norm360(ecl.elon), elat: ecl.elat };
+      }
+
+      function getTrueNorthNodeLongitude(exactUtcDate) {
+        const jd = exactUtcDate.getTime() / 86400000 + 2440587.5;
+        const T = (jd - 2451545.0) / 36525.0;
+        return norm360(125.0445479 - 1934.1362891 * T + 0.0020754 * T * T);
+      }
+
+      function calculateCelestialBody(def, exactUtcDate) {
+        const dtMs = 30 * 60 * 1000;
+        const tMinus = new Date(exactUtcDate.getTime() - dtMs);
+        const tPlus = new Date(exactUtcDate.getTime() + dtMs);
+
+        const posNow = getPlanetEclipticPosition(def.key, exactUtcDate);
+        const posMinus = getPlanetEclipticPosition(def.key, tMinus);
+        const posPlus = getPlanetEclipticPosition(def.key, tPlus);
+
+        const dLon = shortestArc(posMinus.elon, posPlus.elon);
+        const dailySpeed = dLon * 24;
+        const isRetrograde = dailySpeed < 0;
+        const signDetails = getSignDetails(posNow.elon);
+
+        return {
+          key: def.key,
+          name: def.name,
+          symbol: def.symbol,
+          dailySpeed: Number(dailySpeed.toFixed(2)),
+          isRetrograde,
+          statusLabel: isRetrograde ? `Rx (${dailySpeed.toFixed(2)}°)` : `Düz (+${dailySpeed.toFixed(2)}°)`,
+          ...signDetails
+        };
+      }
+
+      function calculateHousesAndAngles(exactUtcDate, latDeg, lonDeg) {
+        const epsDeg = getTrueObliquity(exactUtcDate);
+        const epsRad = epsDeg * DEG2RAD;
+        const latRad = latDeg * DEG2RAD;
+
+        const gastHours = Astronomy.SiderealTime(exactUtcDate);
+        const lstHours = ((gastHours + lonDeg / 15) % 24 + 24) % 24;
+        const ramcDeg = lstHours * 15;
+        const ramcRad = ramcDeg * DEG2RAD;
+
+        const totalLstSec = Math.round(lstHours * 3600);
+        const lstH = Math.floor(totalLstSec / 3600) % 24;
+        const lstM = Math.floor((totalLstSec % 3600) / 60);
+        const lstFormatted = `${String(lstH).padStart(2, '0')}:${String(lstM).padStart(2, '0')}`;
+
+        const mcRad = Math.atan2(Math.sin(ramcRad), Math.cos(ramcRad) * Math.cos(epsRad));
+        const mcDeg = norm360(mcRad * RAD2DEG);
+        const icDeg = norm360(mcDeg + 180);
+
+        const ascY = Math.cos(ramcRad);
+        const ascX = -Math.sin(ramcRad) * Math.cos(epsRad) - Math.tan(latRad) * Math.sin(epsRad);
+        const ascDeg = norm360(Math.atan2(ascY, ascX) * RAD2DEG);
+        const dscDeg = norm360(ascDeg + 180);
+
+        function raToEclipticLon(raDeg) {
+          const r = norm360(raDeg) * DEG2RAD;
+          return norm360(Math.atan2(Math.sin(r), Math.cos(r) * Math.cos(epsRad)) * RAD2DEG);
+        }
+
+        const arc10to1 = norm360(ascDeg - mcDeg);
+        const arc1to4 = norm360(icDeg - ascDeg);
+
+        let houseSystemUsed = 'Placidus';
+        let placidusCuspsDeg = [];
+
+        // Düzeltme #7: Kutup enlemlerinde ev terslenmesini önlemek için Eşit Ev yedeği
+        if (Math.abs(latDeg) >= 65.5) {
+          houseSystemUsed = 'Eşit Ev (Kutup Yedeği)';
+          placidusCuspsDeg = Array.from({ length: 12 }, (_, i) => norm360(ascDeg + i * 30));
+        } else {
+          function computePlacidusCusp(houseNum) {
+            let cuspLon = houseNum === 11 ? norm360(mcDeg + arc10to1 / 3) :
+                          houseNum === 12 ? norm360(mcDeg + (2 * arc10to1) / 3) :
+                          houseNum === 2  ? norm360(ascDeg + arc1to4 / 3) :
+                                            norm360(ascDeg + (2 * arc1to4) / 3);
+            for (let iter = 0; iter < 15; iter++) {
+              const sinDec = Math.sin(cuspLon * DEG2RAD) * Math.sin(epsRad);
+              const tanDec = sinDec / Math.sqrt(Math.max(1e-12, 1 - sinDec * sinDec));
+              const arg = -Math.tan(latRad) * tanDec;
+              if (arg <= -0.999 || arg >= 0.999) break;
+              const dsaDeg = Math.acos(arg) * RAD2DEG;
+              const nsaDeg = 180 - dsaDeg;
+              const targetRA = houseNum === 11 ? ramcDeg + dsaDeg / 3 :
+                               houseNum === 12 ? ramcDeg + (2 * dsaDeg) / 3 :
+                               houseNum === 2  ? ramcDeg + 180 - (2 * nsaDeg) / 3 :
+                                                 ramcDeg + 180 - nsaDeg / 3;
+              const nextLon = raToEclipticLon(targetRA);
+              if (Math.abs(shortestArc(cuspLon, nextLon)) < 1e-4) { cuspLon = nextLon; break; }
+              cuspLon = nextLon;
+            }
+            return norm360(cuspLon);
+          }
+
+          const c11 = computePlacidusCusp(11);
+          const c12 = computePlacidusCusp(12);
+          const c2 = computePlacidusCusp(2);
+          const c3 = computePlacidusCusp(3);
+
+          placidusCuspsDeg = [
+            ascDeg, c2, c3, icDeg, norm360(c11 + 180), norm360(c12 + 180),
+            dscDeg, norm360(c2 + 180), norm360(c3 + 180), mcDeg, c11, c12
+          ];
+
+          // Monotonluk doğrulaması: toplam 360° değilse Eşit Ev yedeğine düş
+          const spanSum = placidusCuspsDeg.reduce((acc, deg, i) => acc + norm360(placidusCuspsDeg[(i + 1) % 12] - deg), 0);
+          if (Math.abs(spanSum - 360) > 0.1) {
+            houseSystemUsed = 'Eşit Ev (Otomatik Yedek)';
+            placidusCuspsDeg = Array.from({ length: 12 }, (_, i) => norm360(ascDeg + i * 30));
+          }
+        }
+
+        const placidusHouses = placidusCuspsDeg.map((deg, idx) => ({
+          house: idx + 1,
+          ...getSignDetails(deg)
+        }));
+
+        return {
+          houseSystemUsed,
+          lstFormatted,
+          ramc: Number(ramcDeg.toFixed(2)),
+          asc: getSignDetails(ascDeg),
+          dsc: getSignDetails(dscDeg),
+          mc: getSignDetails(mcDeg),
+          ic: getSignDetails(icDeg),
+          placidusCuspsDeg,
+          placidusHouses
+        };
+      }
+
+      function findPlanetHouse(planetLon, placidusCuspsDeg) {
+        const lon = norm360(planetLon);
+        for (let i = 0; i < 12; i++) {
+          const start = placidusCuspsDeg[i];
+          const end = placidusCuspsDeg[(i + 1) % 12];
+          const span = norm360(end - start);
+          const offset = norm360(lon - start);
+          if (offset < span) return i + 1;
+        }
+        return 1;
+      }
+
+      function calculateMajorAspects(planetsList) {
+        const aspectDefs = [
+          { name: 'Kavuşum (0°)', angle: 0, orb: 7, type: 'Kavuşum' },
+          { name: 'Karşıt (180°)', angle: 180, orb: 7, type: 'Karşıt' },
+          { name: 'Kare (90°)', angle: 90, orb: 6, type: 'Kare' },
+          { name: 'Üçgen (120°)', angle: 120, orb: 7, type: 'Üçgen' },
+          { name: 'Sekstil (60°)', angle: 60, orb: 5, type: 'Sekstil' }
+        ];
+        const results = [];
+        for (let i = 0; i < planetsList.length; i++) {
+          for (let j = i + 1; j < planetsList.length; j++) {
+            const p1 = planetsList[i];
+            const p2 = planetsList[j];
+            const diff = Math.abs(shortestArc(p1.longitude, p2.longitude));
+            for (const asp of aspectDefs) {
+              const orbVal = Math.abs(diff - asp.angle);
+              if (orbVal <= asp.orb) {
+                results.push({
+                  p1: p1.name,
+                  p2: p2.name,
+                  aspect: asp.type,
+                  exactAngle: asp.angle,
+                  orb: Number(orbVal.toFixed(1))
+                });
+                break;
+              }
+            }
+          }
+        }
+        return results.sort((a, b) => a.orb - b.orb);
+      }
+
+      // Düzeltme #6: Mart/Ekim son Pazar DST hesabı ve yurtdışı uyarısı
+      function getLastSundayOfMonth(year, month1Based) {
+        const lastDay = new Date(Date.UTC(year, month1Based, 0));
+        return lastDay.getUTCDate() - lastDay.getUTCDay();
+      }
+
+      function renderTzFeedback(message, tone) {
+        const box = document.getElementById('tzFeedbackBox');
+        box.classList.remove('hidden');
+        const styles = {
+          green: 'bg-emerald-950/80 border-emerald-500/50 text-emerald-200',
+          info: 'bg-sky-950/80 border-sky-500/50 text-sky-200',
+          yellow: 'bg-amber-950/85 border-amber-400/60 text-amber-200'
+        };
+        box.className = `mt-2.5 rounded-lg px-3 py-2 text-xs leading-relaxed border ${styles[tone] || styles.info}`;
+        box.innerHTML = message;
+      }
+
+      function detectTurkeyTimezone(year, month, day) {
+        const tzSelect = document.getElementById('tzOffset');
+        document.getElementById('manualTzWrapper').classList.add('hidden');
+        const y = parseInt(year, 10);
+        const m = parseInt(month, 10);
+        const d = parseInt(day, 10);
+        if (isNaN(y) || isNaN(m) || isNaN(d)) return 3;
+
+        const latVal = parseFloat(document.getElementById('birthLat').value);
+        const lonVal = parseFloat(document.getElementById('birthLon').value);
+        const isOutsideTurkey = !Number.isNaN(latVal) && !Number.isNaN(lonVal) &&
+          (latVal < 35.5 || latVal > 42.5 || lonVal < 25.5 || lonVal > 45.0);
+
+        let offset = 3;
+        let msg = '';
+        let tone = 'green';
+
+        if (y > 2016 || (y === 2016 && m >= 9)) {
+          offset = 3;
+          msg = '✅ <em>2016 sonrası kalıcı GMT+3 saat uygulaması nedeniyle UTC+3 seçildi.</em>';
+        } else if (m < 3 || m > 10) {
+          offset = 2;
+          msg = '❄️ <em>Seçilen tarihte Türkiye kış saati (GMT+2) uyguluyordu. UTC+2 seçildi.</em>';
+        } else if (m > 3 && m < 10) {
+          offset = 3;
+          msg = '☀️ <em>Seçilen tarihte Türkiye yaz saati (GMT+3) uyguluyordu. UTC+3 seçildi.</em>';
+        } else if (m === 3) {
+          const lastSun = getLastSundayOfMonth(y, 3);
+          if (d >= lastSun) {
+            offset = 3;
+            msg = `☀️ <em>Mart son Pazar (${lastSun} Mart) sonrası yaz saati (UTC+3) seçildi.</em>`;
+          } else {
+            offset = 2;
+            msg = `❄️ <em>Mart son Pazar (${lastSun} Mart) öncesi kış saati (UTC+2) seçildi.</em>`;
+          }
+          tone = 'yellow';
+        } else {
+          const lastSun = getLastSundayOfMonth(y, 10);
+          if (d >= lastSun) {
+            offset = 2;
+            msg = `❄️ <em>Ekim son Pazar (${lastSun} Ekim) sonrası kış saati (UTC+2) seçildi.</em>`;
+          } else {
+            offset = 3;
+            msg = `☀️ <em>Ekim son Pazar (${lastSun} Ekim) öncesi yaz saati (UTC+3) seçildi.</em>`;
+          }
+          tone = 'yellow';
+        }
+
+        if (isOutsideTurkey) {
+          msg += ' <br>🌍 <strong>Not:</strong> Girilen koordinatlar Türkiye dışında görünüyor; gerekirse <em>Manuel Giriş</em> ile yerel UTC farkını giriniz.';
+          tone = 'yellow';
+        }
+
+        tzSelect.value = String(offset);
+        renderTzFeedback(msg, tone);
+        return offset;
+      }
+
+      function triggerAutoTimezoneDetectionFromInputs() {
+        const yVal = document.getElementById('birthYear').value.trim();
+        const mVal = document.getElementById('birthMonth').value.trim();
+        const dVal = document.getElementById('birthDay').value.trim();
+        if (!yVal || !mVal || !dVal) return;
+        detectTurkeyTimezone(parseInt(yVal, 10), parseInt(mVal, 10), parseInt(dVal, 10));
+      }
+
+      async function fetchCoordinates(queryText, latInputId, lonInputId, spinnerId, label) {
+        const q = queryText.trim();
+        if (!q) {
+          showStatus('Lütfen bir yer adı (İl, İlçe) giriniz.', 'error');
+          return;
+        }
+        const spinner = document.getElementById(spinnerId);
+        spinner.classList.remove('hidden');
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`, {
+            headers: { 'Accept': 'application/json', 'Accept-Language': 'tr' }
+          });
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            document.getElementById(latInputId).value = lat.toFixed(4);
+            document.getElementById(lonInputId).value = lon.toFixed(4);
+            showStatus(`📍 ${label} koordinatları bulundu: ${lat.toFixed(4)}°, ${lon.toFixed(4)}°`, 'success');
+          } else {
+            showStatus(`"${q}" için koordinat bulunamadı. Lütfen elle giriniz.`, 'warning');
+          }
+        } catch (e) {
+          showStatus(`Arama hatası: ${e.message}`, 'error');
+        } finally {
+          spinner.classList.add('hidden');
+        }
+      }
+
+      // Düzeltme #2: Kelime ortasından kesme (.slice) olmadan akıcı rapor üretimi
+      function generateUniquePersonalReport(data) {
+        const pMap = {};
+        data.bodies.forEach(b => { pMap[b.name] = b; });
+
+        const sun = pMap['Güneş'];
+        const moon = pMap['Ay'];
+        const asc = data.houses.asc;
+        const mc = data.houses.mc;
+        const mer = pMap['Merkür'];
+        const mar = pMap['Mars'];
+        const ven = pMap['Venüs'];
+
+        const h2 = data.houses.placidusHouses[1];
+        const h4 = data.houses.placidusHouses[3];
+        const h6 = data.houses.placidusHouses[5];
+        const h7 = data.houses.placidusHouses[6];
+        const h8 = data.houses.placidusHouses[7];
+
+        const sunP = SIGN_PROFILES[sun.signName];
+        const moonP = SIGN_PROFILES[moon.signName];
+        const ascP = SIGN_PROFILES[asc.signName];
+        const merP = SIGN_PROFILES[mer.signName];
+        const marP = SIGN_PROFILES[mar.signName];
+        const venP = SIGN_PROFILES[ven.signName];
+        const h4P = SIGN_PROFILES[h4.signName];
+        const h7P = SIGN_PROFILES[h7.signName];
+
+        let md = '';
+
+        md += `## 1. Temel Karakter ve Kişilik Analizi (Güneş, Ay ve Yükselen Sentezi)\n\n`;
+        md += `Doğum haritanızın temel kimlik üçgeni; dünyaya yansıttığınız ilk intibanız olan **Yükselen ${asc.signName}**, bilinçli varoluş amacınız ve benliğiniz olan **Güneş ${sun.signName}** ve kapalı kapılar ardındaki en savunmasız, gerçek duygusal ihtiyaçlarınızı barındıran **Ay ${moon.signName}** yerleşimlerinizle şekillenmektedir.\n\n`;
+
+        md += `### 1.1. Dış Dünyaya Verilen İlk İzlenim (Yükselen ${asc.signName})\n`;
+        md += `İnsanların sizinle ilk karşılaştıklarında hissettiği enerji doğrudan **${asc.signName}** burcunun nitelikleridir. ${ascP.kimlik} `;
+        md += `İlk temaslarda çevrenize **${ascP.guclulukler.toLowerCase()}** yayarsınız; fakat sizi henüz derinlemesine tanımayanlar, asıl iç dünyanızı ve derin düşüncelerinizi hemen göremez.\n\n`;
+
+        md += `### 1.2. Öz Kimliğiniz ve Yaşam Enerjiniz (Güneş ${sun.signName})\n`;
+        md += `Zamanla samimiyet geliştikçe sahneye çıkan asıl öz benliğiniz **${sun.signName}** burcunun gücüdür. ${sunP.kimlik} `;
+        md += `Hayattaki en büyük gücünüz **${sunP.guclulukler.toLowerCase()}** iken, zaman zaman düşebileceğiniz en kritik gölge tarafınız **${sunP.golgeler.toLowerCase()}** olabilir.\n\n`;
+
+        md += `### 1.3. Duygusal İç Dünyanız ve Saklı Refleksleriniz (Ay ${moon.signName})\n`;
+        md += `Yalnız kaldığınızda veya en sevdiklerinizin yanındayken devreye giren duygusal pusulanız ise **${moon.signName}** burcundadır. ${moonP.duygu} `;
+
+        if (sun.element === moon.element) {
+          md += `Güneş'iniz ve Ay'ınız aynı elementte (${sun.element}) buluştuğu için hissettikleriniz ile yapmak istedikleriniz arasında muazzam bir içsel uzlaşı vardır; ne istediğinizi çok iyi bilir ve kararlarınızda tutarlı olursunuz.\n\n`;
+        } else if (
+          (sun.element === 'Ateş' && moon.element === 'Hava') ||
+          (sun.element === 'Hava' && moon.element === 'Ateş') ||
+          (sun.element === 'Toprak' && moon.element === 'Su') ||
+          (sun.element === 'Su' && moon.element === 'Toprak')
+        ) {
+          md += `Güneş'inizin ${sun.element} doğası ile Ay'ınızın ${moon.element} doğası birbirini besleyen, birbirine zenginlik katan son derece dengeli bir zıtlık oluşturur; mantığınız ve hisleriniz birbirini tamamlar.\n\n`;
+        } else {
+          md += `Güneş'inizin ${sun.element} karakteri ile Ay'ınızın ${moon.element} karakteri zaman zaman zihniniz ile kalbiniz arasında ikilemler yaratabilir. Bilinçli iradeniz **${sun.signName}** çizgisinde ilerlerken, duygusal tarafınız **${moon.signName}** doğasının ihtiyaçlarını gözetir. Bu yaratıcı gerilim, sizi tek boyutlu olmaktan koruyan ve empati gücünüzü besleyen en kıymetli derinliğinizdir.\n\n`;
+        }
+
+        md += `## 2. Zihin Yapısı, Yetenekler ve Çalışma Tarzı (Merkür, Mars ve 6. Ev)\n\n`;
+        md += `Karar alma ve düşünme biçiminizi simgeleyen **Merkür (${mer.signName})** ile eyleme geçme, mücadele etme refleksiniz olan **Mars (${mar.signName})**, zihniniz ile ellerinizin nasıl bir takım oluşturduğunu belgeler.\n\n`;
+
+        md += `- **Düşünce ve İletişim Tarzı (Merkür ${mer.signName}):** ${merP.zihin} Konuşurken veya bir fikri savunurken lafı uzatmak yerine doğrudan esasa odaklanırsınız.\n`;
+        md += `- **Mücadele ve Eylem Gücü (Mars ${mar.signName}):** ${firstSentence(marP.kimlik)}. Bir hedef koyduğunuzda **${marP.guclulukler.toLowerCase()}** ile harekete geçersiniz.\n`;
+        md += `- **Günlük Çalışma Rutini ve Ustalık (6. Ev ${h6.signName}):** Çalışma alanınızda ve teknik konularda ${h6.signName} burcunun disiplini öne çıkar; ${firstSentence(SIGN_PROFILES[h6.signName].kimlik).toLowerCase()}. Kendi işini kendi görme beceriniz çok gelişmiştir; yarım bırakılmış, özensiz veya savsaklanmış işler enerjinizi çabucak tüketir.\n\n`;
+
+        md += `## 3. Para, Kariyer ve Başarı Potansiyeli (2., 8. ve 10. Evler)\n\n`;
+        md += `Maddi dünyayla kurduğunuz ilişki, kendi emeğinizle kazandığınız **2. Ev (${h2.signName})**, ortaklı kaynaklar ve krizleri yönettiğiniz **8. Ev (${h8.signName})** ile toplum önündeki zirveniz olan **10. Ev / MC (${mc.signName})** hattında belirlenir.\n\n`;
+
+        md += `- **Kişisel Kazanç ve Harcama Yaklaşımı (2. Ev ${h2.signName}):** ${SIGN_PROFILES[h2.signName].para} Parayı sadece tüketmek için değil, bağımsızlığınızı ve gelecekteki onurlu duruşunuzu teminat altına almak için bir kalkan olarak değerlendirirsiniz.\n`;
+        md += `- **Kriz Yönetimi ve Resmi Kaynaklar (8. Ev ${h8.signName}):** Banka, borç, vergi veya başkalarıyla ortak girişimlerde **${h8.signName}** burcunun stratejik yaklaşımı devrededir (${SIGN_PROFILES[h8.signName].guclulukler.toLowerCase()}). Her anlaşmayı mutlaka yazılı ve şeffaf tutmalısınız.\n`;
+        md += `- **Kariyer Rotası ve Mesleki Duruş (10. Ev / MC ${mc.signName}):** Toplum önünde **${mc.signName}** burcunun temsil ettiği niteliklerle tanınmak istersiniz. ${firstSentence(SIGN_PROFILES[mc.signName].kimlik)}. Başarıyı başkalarını çiğneyerek değil, ortaya koyduğunuz işin kalitesi ve liyakatiyle inşa edersiniz.\n\n`;
+
+        md += `## 4. Aşk, İlişkiler ve Aile / Ev Düzeni (Venüs, 4. ve 7. Evler)\n\n`;
+        md += `Gönül kapılarınızı açan **Venüs (${ven.signName})**, hayat arkadaşlığı ve evlilik aynanız olan **7. Ev (${h7.signName})** ile içsel mabediniz sayılan **4. Ev (${h4.signName})** duygusal mutluluğunuzun koordinatlarını çizer.\n\n`;
+
+        md += `- **Aşk ve Sevgi Diliniz (Venüs ${ven.signName}):** ${venP.iliski} Sizin için sevgi süslü sözlerden ibaret olamaz; tutarlılık ve güven ararsınız.\n`;
+        md += `- **İlişkilerde Aradığınız Partner Tipi (7. Ev ${h7.signName}):** Hayatınıza çekeceğiniz veya uzun vadeli yoldaşlık kurabileceğiniz kişi **${h7.signName}** burcunun güçlü yönlerini (${h7P.guclulukler.toLowerCase()}) taşımalıdır. Olgun, ne istediğini bilen ve hayatın yükünü paylaşabilen insanlarla kalıcı bağ kurabilirsiniz.\n`;
+        md += `- **Ev İçi Düzen ve Aile Huzuru (4. Ev ${h4.signName}):** Yaşam alanınız sizin için ${h4P.evHuzuru.toLowerCase()} Kapıyı kapattığınızda dış dünyanın gürültüsünden arınmak, huzurla nefes almak ve kendi kurallarınızla yaşamak en temel ruhsal şarjınızdır.\n\n`;
+
+        md += `## 5. Gezegenlerin Birbiriyle Etkileşimi (Haritanızdaki En Önemli Açılar)\n\n`;
+        if (data.aspects && data.aspects.length > 0) {
+          md += `Haritanızda gökyüzünün oluşturduğu en net ve güçlü açısal temaslar şunlardır:\n\n`;
+          const topAspects = data.aspects.slice(0, 5);
+          topAspects.forEach((asp, idx) => {
+            md += `### 5.${idx + 1}. ${asp.p1} ile ${asp.p2} Arasında ${asp.aspect} (Orb: ${asp.orb}°)\n`;
+            if (asp.aspect === 'Kavuşum') {
+              md += `Bu iki gezegenin enerjisi haritanızda birleşmiş ve tek bir odak noktası haline gelmiştir. ${asp.p1} enerjisi ile ${asp.p2} fonksiyonu birbirinden ayrı düşünülemez; hayatınızda bu iki tema her zaman el ele yürür ve karakterinizin en belirgin itici gücünü oluşturur.\n\n`;
+            } else if (asp.aspect === 'Üçgen' || asp.aspect === 'Sekstil') {
+              md += `Bu iki aktör arasında son derece akıcı, destekleyici ve doğal bir yetenek kanalı mevcuttur. ${asp.p1} ile ${asp.p2} birbirine çelme takmaz; bilakis zorlandığınız anlarda sezgisel bir çıkış yolu ve yaratıcı bir rahatlama sağlar.\n\n`;
+            } else if (asp.aspect === 'Kare') {
+              md += `Bu iki güç arasında dinamik bir sürtünme ve meydan okuma vardır. ${asp.p1} konusundaki arzularınız ile ${asp.p2} alanındaki sorumluluklarınız zaman zaman çatışabilir. Ancak haritanızdaki asıl büyük sıçramaları ve olgunlaşmayı tam da bu gerilimi çözerek kazanırsınız.\n\n`;
+            } else if (asp.aspect === 'Karşıt') {
+              md += `Bu yerleşim bir tahterevalli dengesi gibidir. Bir uca fazla yüklendiğinizde diğer uç havada kalabilir. ${asp.p1} ile ${asp.p2} arasında bir denge kurmayı, birini diğerine feda etmemeyi öğrendiğinizde hayatınızda muazzam bir denge ustası olursunuz.\n\n`;
+            }
+          });
+        } else {
+          md += `Gezegenleriniz birbirine geniş orblarla dağılmış olup, bağımsız ve rahatça kendi kulvarlarında çalışmaktadır.\n\n`;
+        }
+
+        md += `## 6. Yaşam Yeri Etkisi ve 2026-2027 Öngörüleri (Relokasyon & Güncel Dönem)\n\n`;
+        const bPlace = data.meta.birthPlace;
+        const cPlace = data.meta.currentResidence.place;
+        const dLon = data.meta.currentResidence.longitudeDifferenceDeg;
+
+        md += `### 6.1. Doğum Yeri ile Yaşam Yeri Arasındaki Enerji Farkı\n`;
+        if (Math.abs(dLon) < 0.25) {
+          md += `Doğduğunuz şehir (${bPlace}) ile şu an yaşadığınız yer (${cPlace}) birbirine çok yakın boylamlarda olduğundan, doğum haritanızın ev girişleri neredeyse hiç kaymamıştır. Kendi öz enerjinizin merkezinde yaşamaktasınız.\n\n`;
+        } else {
+          md += `Doğduğunuz şehir (${bPlace}) ile şu anki yaşam yeriniz (${cPlace}) arasındaki **${Math.abs(dLon).toFixed(2)} derecelik boylam farkı**, haritanızın ufuk çizgisine **${dLon >= 0 ? '+' : ''}${dLon.toFixed(2)} derecelik bir kayma** yansıtmıştır. `;
+          md += `Bu durum ${cPlace} şehrinde yaşarken sosyal auranızın, insanlarla tanışma hızınızın ve kariyer kapılarınızın doğum yerinizden daha farklı bir atmosferle çalıştığını gösterir. Şehir değişikliği, bazı potansiyellerinizi daha rahat açığa çıkarmanız için güçlü bir tazelenme sunmaktadır.\n\n`;
+        }
+
+        md += `### 6.2. 2026 - 2027 Yılları İçin Kritik Yaşam Tavsiyeleri\n`;
+        md += `Gökyüzünde Plüton'un Kova'daki derin dönüşümü, Satürn ve Neptün'ün Koç burcuna adım atışı ve Uranüs'ün teknoloji/iletişim hatlarındaki hareketi sizin için yeni bir 2 yıllık döngü başlatıyor:\n\n`;
+        md += `1. **Eski Kalıpları Bırakın:** Artık size hizmet etmeyen, sadece alışkanlıktan sürdürdüğünüz yorucu ilişkileri ve verimsiz iş modellerini geride bırakma cesaretini gösterin.\n`;
+        md += `2. **Dijital ve Teknik Becerilerinizi Güçlendirin:** 2026-2027 dönemi, yeni teknolojilere ve pratik zanaatlara açık olanları ödüllendirecektir.\n`;
+        md += `3. **Maddi Alanda Gerçekçi Olun:** Spekülasyondan uzak, somut ve ayağı yere basan yatırımlara odaklanın.\n`;
+        md += `4. **Kendi Alanınızı Koruyun:** Başkalarının beklentilerini karşılamak adına kendi ruhsal huzurunuzu ve ev düzeninizi feda etmeyin.\n`;
+        md += `5. **Bedeninizi Dinleyin:** Özellikle ${sunP.saglik.toLowerCase()} konularında bedenin verdiği erken sinyalleri dikkate alın; düzenli uyku ve doğada dinlenme en büyük ilacınızdır.\n\n`;
+
+        md += `> ### ✦ Kozmik Mühür\n`;
+        md += `> *"Astra inclinant, sed non obligant."*\n`;
+        md += `> **(Yıldızlar eğilimi gösterir, imkânları önünüze serer; ancak kaderinizin nihai mimarı sizin özgür iradeniz, dürüstlüğünüz ve emeğinizdir.)**\n`;
+
+        return md;
+      }
+
+      let latestChartData = null;
+      let latestMarkdownText = '';
+
+      function calculateAndRenderChart() {
+        const fullName = document.getElementById('fullName').value.trim() || 'İsimsiz Danışan';
+        const day = parseInt(document.getElementById('birthDay').value, 10);
+        const month = parseInt(document.getElementById('birthMonth').value, 10);
+        const year = parseInt(document.getElementById('birthYear').value, 10);
+        const hour = parseInt(document.getElementById('birthHour').value, 10);
+        const minute = parseInt(document.getElementById('birthMinute').value, 10);
+
+        const birthPlace = document.getElementById('birthPlace').value.trim() || 'Belirtilmedi';
+        const birthLat = parseFloat(document.getElementById('birthLat').value);
+        const birthLon = parseFloat(document.getElementById('birthLon').value);
+
+        const currentPlace = document.getElementById('currentPlace').value.trim() || birthPlace;
+        // Düzeltme #1: 0.0° enlem/boylam değerinin falsy olarak yutulmasını önle
+        const rawRelocLat = parseFloat(document.getElementById('relocLat').value);
+        const rawRelocLon = parseFloat(document.getElementById('relocLon').value);
+        const relocLat = Number.isNaN(rawRelocLat) ? birthLat : rawRelocLat;
+        const relocLon = Number.isNaN(rawRelocLon) ? birthLon : rawRelocLon;
+
+        if (isNaN(day) || isNaN(month) || isNaN(year) || isNaN(hour) || isNaN(minute)) {
+          throw new Error('Lütfen doğum tarihi ve saat bilgilerini eksiksiz giriniz.');
+        }
+        if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+          throw new Error('Saat 0-23, dakika 0-59 aralığında olmalıdır.');
+        }
+
+        // Düzeltme #4: 31 Şubat gibi geçersiz takvim tarihlerini yakala
+        const checkDate = new Date(Date.UTC(year, month - 1, day, hour, minute, 0));
+        if (
+          checkDate.getUTCFullYear() !== year ||
+          checkDate.getUTCMonth() !== (month - 1) ||
+          checkDate.getUTCDate() !== day
+        ) {
+          throw new Error(`Geçersiz takvim tarihi: ${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}. Lütfen geçerli bir tarih giriniz.`);
+        }
+
+        if (Number.isNaN(birthLat) || Number.isNaN(birthLon)) {
+          throw new Error('Lütfen geçerli Enlem ve Boylam giriniz veya "Koordinatları Bul" butonunu kullanınız.');
+        }
+        if (birthLat < -90 || birthLat > 90 || birthLon < -180 || birthLon > 180 ||
+            relocLat < -90 || relocLat > 90 || relocLon < -180 || relocLon > 180) {
+          throw new Error('Enlem -90° ile +90°, boylam -180° ile +180° arasında olmalıdır.');
+        }
+
+        const tzSelectEl = document.getElementById('tzOffset');
+        if (tzSelectEl.value === 'auto') {
+          detectTurkeyTimezone(year, month, day);
+        }
+
+        const offsetHours = tzSelectEl.value === 'manual'
+          ? parseFloat(document.getElementById('manualTzInput').value)
+          : parseFloat(document.getElementById('tzOffset').value);
+
+        if (Number.isNaN(offsetHours)) {
+          throw new Error('Lütfen geçerli bir saat dilimi seçiniz.');
+        }
+
+        const utcTimestamp = Date.UTC(year, month - 1, day, hour, minute, 0) - (offsetHours * 3600 * 1000);
+        const exactUtcDate = new Date(utcTimestamp);
+
+        const natalHouses = calculateHousesAndAngles(exactUtcDate, birthLat, birthLon);
+        const relocHouses = calculateHousesAndAngles(exactUtcDate, relocLat, relocLon);
+
+        const planets = PLANET_DEFINITIONS.map(def => calculateCelestialBody(def, exactUtcDate));
+        const nodeLon = getTrueNorthNodeLongitude(exactUtcDate);
+        const nodeSign = getSignDetails(nodeLon);
+        const nodeBody = {
+          name: 'Kuzey Ay Düğümü',
+          symbol: '☊',
+          dailySpeed: 0,
+          isRetrograde: true,
+          statusLabel: 'Düğüm',
+          ...nodeSign
+        };
+
+        const allBodies = [...planets, nodeBody];
+        allBodies.forEach(b => {
+          b.house = findPlanetHouse(b.longitude, natalHouses.placidusCuspsDeg);
+        });
+
+        const aspects = calculateMajorAspects(planets);
+
+        const payload = {
+          meta: {
+            fullName,
+            birthDateLocal: `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`,
+            birthTimeLocal: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')} (UTC${offsetHours >= 0 ? '+' : ''}${offsetHours})`,
+            exactBirthDateUTC: exactUtcDate.toISOString(),
+            birthPlace,
+            birthCoordinates: { latitude: birthLat, longitude: birthLon },
+            currentResidence: {
+              place: currentPlace,
+              latitude: relocLat,
+              longitude: relocLon,
+              // Düzeltme #5: Tarih değiştirme çizgisi (±180°) için en kısa yay farkı
+              longitudeDifferenceDeg: Number(shortestArc(birthLon, relocLon).toFixed(4))
+            }
+          },
+          houses: natalHouses,
+          relocationHouses: relocHouses,
+          bodies: allBodies,
+          aspects: aspects
+        };
+
+        latestChartData = payload;
+        renderVisualOutputs(payload);
+        return payload;
+      }
+
+      function renderVisualOutputs(data) {
+        document.getElementById('resultsContainer').classList.remove('hidden');
+
+        const sun = data.bodies.find(b => b.name === 'Güneş');
+        const moon = data.bodies.find(b => b.name === 'Ay');
+        const asc = data.houses.asc;
+        const mc = data.houses.mc;
+
+        document.getElementById('houseSystemBadge').textContent = `Tropikal • ${data.houses.houseSystemUsed}`;
+
+        const summaryCards = [
+          { label: 'Güneş', value: `${sun.symbol} ${sun.signName}`, sub: `${sun.formattedDM} • ${sun.house}. Ev` },
+          { label: 'Ay', value: `${moon.symbol} ${moon.signName}`, sub: `${moon.formattedDM} • ${moon.house}. Ev` },
+          { label: 'Yükselen (ASC)', value: `${asc.symbol} ${asc.signName}`, sub: `${asc.formattedDM} • 1. Ev` },
+          { label: 'Tepe Noktası (MC)', value: `${mc.symbol} ${mc.signName}`, sub: `${mc.formattedDM} • 10. Ev` },
+          { label: 'Doğum Yeri', value: data.meta.birthPlace.split(',')[0], sub: `${data.meta.birthCoordinates.latitude.toFixed(2)}°, ${data.meta.birthCoordinates.longitude.toFixed(2)}°` },
+          { label: 'Yaşam Yeri', value: data.meta.currentResidence.place.split(',')[0], sub: `Δ Lon: ${data.meta.currentResidence.longitudeDifferenceDeg >= 0 ? '+' : ''}${data.meta.currentResidence.longitudeDifferenceDeg.toFixed(2)}°` }
+        ];
+
+        document.getElementById('summaryCardsGrid').innerHTML = summaryCards.map(c => `
+          <div class="cosmic-card-subtle rounded-xl p-2.5 sm:p-3 text-center border border-amber-500/20">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">${c.label}</div>
+            <div class="text-sm sm:text-base font-display font-bold text-amber-300 mt-0.5">${c.value}</div>
+            <div class="text-[10px] font-mono text-slate-300 mt-0.5">${c.sub}</div>
+          </div>
+        `).join('');
+
+        renderWheelSVG(data);
+
+        document.getElementById('cleanSummaryTableBody').innerHTML = data.bodies.map(b => `
+          <tr class="hover:bg-slate-800/40 transition-colors">
+            <td class="py-2 px-3 font-sans font-semibold text-amber-300 whitespace-nowrap">
+              <span class="mr-1">${b.symbol}</span> ${b.name}
+            </td>
+            <td class="py-2 px-3 text-slate-100 font-medium whitespace-nowrap">
+              ${b.formattedShort}
+            </td>
+            <td class="py-2 px-3 text-amber-200 whitespace-nowrap">
+              ${b.house}. Ev
+            </td>
+            <td class="py-2 px-3 whitespace-nowrap text-[11px] ${b.isRetrograde ? 'text-rose-400' : 'text-emerald-400'}">
+              ${b.statusLabel}
+            </td>
+          </tr>
+        `).join('');
+
+        document.getElementById('housesSubTableBody').innerHTML = data.houses.placidusHouses.map((h, i) => {
+          const rh = data.relocationHouses.placidusHouses[i];
+          const delta = Number(shortestArc(h.longitude, rh.longitude).toFixed(2));
+          return `
+            <tr>
+              <td class="p-2 text-amber-300">${h.house}. Ev</td>
+              <td class="p-2 text-slate-200">${h.formattedShort}</td>
+              <td class="p-2 text-slate-400">${h.ruler}</td>
+              <td class="p-2 text-sky-300">${rh.formattedShort}</td>
+              <td class="p-2 ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${delta >= 0 ? '+' : ''}${delta}°</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('advancedSubDetails').innerHTML = `
+          <div><strong>Ev Sistemi:</strong> ${data.houses.houseSystemUsed}</div>
+          <div><strong>Yerel Yıldız Zamanı (LST):</strong> ${data.houses.lstFormatted} (RAMC: ${data.houses.ramc}°)</div>
+          <div><strong>Saf UTC Doğum Zamanı:</strong> ${data.meta.exactBirthDateUTC}</div>
+          <div><strong>Açı Sayısı:</strong> ${data.aspects.length} adet temel açısal temas tespit edildi.</div>
+        `;
+
+        const reportMd = generateUniquePersonalReport(data);
+        latestMarkdownText = reportMd;
+        if (typeof marked !== 'undefined') {
+          marked.setOptions({ gfm: true, breaks: true });
+          document.getElementById('aiReportContent').innerHTML = marked.parse(reportMd);
+        } else {
+          document.getElementById('aiReportContent').innerHTML = `<pre class="whitespace-pre-wrap">${reportMd}</pre>`;
+        }
+      }
+
+      function renderWheelSVG(data) {
+        const container = document.getElementById('natalWheelContainer');
+        const ascLon = data.houses.asc.longitude;
+        document.getElementById('wheelAscMcBadge').textContent =
+          `ASC ${data.houses.asc.formattedShort} • MC ${data.houses.mc.formattedShort}`;
+
+        const size = 320;
+        const cx = size / 2;
+        const cy = size / 2;
+        const rOuter = 148;
+        const rZodiacInner = 120;
+        const rHouseInner = 56;
+
+        function lonToAngle(lon) {
+          const rel = norm360(lon - ascLon);
+          return (180 - rel) * DEG2RAD;
+        }
+
+        function polar(r, a) {
+          return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+        }
+
+        let svg = [
+          `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full select-none">`,
+          `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="#111633" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.6" />`,
+          `<circle cx="${cx}" cy="${cy}" r="${rZodiacInner}" fill="none" stroke="#f59e0b" stroke-width="0.8" stroke-opacity="0.4" />`,
+          `<circle cx="${cx}" cy="${cy}" r="${rHouseInner}" fill="#0d122b" stroke="#f59e0b" stroke-width="0.8" stroke-opacity="0.3" />`
+        ];
+
+        for (let i = 0; i < 12; i++) {
+          const sLon = i * 30;
+          const a1 = lonToAngle(sLon);
+          const p1 = polar(rZodiacInner, a1);
+          const p2 = polar(rOuter, a1);
+          svg.push(`<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#f59e0b" stroke-opacity="0.3" stroke-width="0.8" />`);
+
+          const midA = lonToAngle(sLon + 15);
+          const pSym = polar((rOuter + rZodiacInner) / 2, midA);
+          const sign = ZODIAC_SIGNS[i];
+          const col = sign.element === 'Ateş' ? '#f87171' : sign.element === 'Toprak' ? '#4ade80' : sign.element === 'Hava' ? '#38bdf8' : '#c084fc';
+          svg.push(`<text x="${pSym.x.toFixed(1)}" y="${pSym.y.toFixed(1)}" fill="${col}" font-size="11" font-weight="bold" text-anchor="middle" dominant-baseline="central">${sign.symbol}</text>`);
+        }
+
+        data.houses.placidusHouses.forEach((h, idx) => {
+          const a = lonToAngle(h.longitude);
+          const isAngle = [0, 3, 6, 9].includes(idx);
+          const p1 = polar(rHouseInner, a);
+          const p2 = polar(rZodiacInner, a);
+          svg.push(`<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${isAngle ? '#fbbf24' : '#64748b'}" stroke-width="${isAngle ? '1.5' : '0.6'}" stroke-opacity="${isAngle ? '0.9' : '0.4'}" />`);
+        });
+
+        const rP = 98;
+        data.bodies.forEach((p, idx) => {
+          const a = lonToAngle(p.longitude);
+          const pos = polar(idx % 2 === 0 ? rP : rP - 12, a);
+          svg.push(`<text x="${pos.x.toFixed(1)}" y="${pos.y.toFixed(1)}" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle" dominant-baseline="central"><title>${p.name}: ${p.formattedShort}</title>${p.symbol}</text>`);
+        });
+
+        svg.push(
+          `<text x="${cx}" y="${cy}" fill="#fbbf24" font-size="9" font-family="Cinzel" font-weight="bold" text-anchor="middle" dominant-baseline="central" opacity="0.85">YILDIRIM</text>`,
+          `</svg>`
+        );
+
+        container.innerHTML = svg.join('');
+      }
+
+      function showStatus(msg, type = 'info') {
+        const box = document.getElementById('statusAlert');
+        box.classList.remove('hidden');
+        const styles = {
+          success: 'bg-emerald-950/80 border-emerald-500/40 text-emerald-200',
+          warning: 'bg-amber-950/80 border-amber-400/50 text-amber-200',
+          error: 'bg-rose-950/80 border-rose-500/40 text-rose-200',
+          info: 'bg-sky-950/80 border-sky-500/40 text-sky-200'
+        };
+        box.className = `rounded-xl px-4 py-3 text-xs font-medium border ${styles[type] || styles.info}`;
+        box.textContent = msg;
+      }
+
+      function downloadMarkdownFile() {
+        if (!latestChartData || !latestMarkdownText) {
+          showStatus('Önce haritayı hesaplayınız.', 'warning');
+          return;
+        }
+        const safeName = latestChartData.meta.fullName.toLowerCase().replace(/[^a-z0-9ğüşıöç]/gi, '_');
+        const blob = new Blob([latestMarkdownText], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `natal_analiz_${safeName || 'rapor'}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        ['birthDay', 'birthMonth', 'birthYear'].forEach(id => {
+          document.getElementById(id).addEventListener('change', triggerAutoTimezoneDetectionFromInputs);
+          document.getElementById(id).addEventListener('input', triggerAutoTimezoneDetectionFromInputs);
+        });
+
+        document.getElementById('btnAutoDetectTz').addEventListener('click', () => {
+          triggerAutoTimezoneDetectionFromInputs();
+        });
+
+        document.getElementById('tzOffset').addEventListener('change', (e) => {
+          const val = e.target.value;
+          const wrap = document.getElementById('manualTzWrapper');
+          if (val === 'auto') {
+            triggerAutoTimezoneDetectionFromInputs();
+          } else if (val === 'manual') {
+            wrap.classList.remove('hidden');
+            renderTzFeedback('🛠️ <em>Manuel saat dilimi girişi aktif.</em>', 'info');
+          } else {
+            wrap.classList.add('hidden');
+            renderTzFeedback(`📌 <em>Saat dilimi GMT+${val} olarak seçildi.</em>`, 'info');
+          }
+        });
+
+        document.getElementById('btnFindBirthCoords').addEventListener('click', () => {
+          fetchCoordinates(
+            document.getElementById('birthPlace').value,
+            'birthLat', 'birthLon', 'birthGeoSpinner', 'Doğum Yeri'
+          );
+        });
+
+        document.getElementById('btnFindRelocCoords').addEventListener('click', () => {
+          fetchCoordinates(
+            document.getElementById('currentPlace').value,
+            'relocLat', 'relocLon', 'relocGeoSpinner', 'Relokasyon'
+          );
+        });
+
+        document.getElementById('astroForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          try {
+            calculateAndRenderChart();
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+            showStatus('✨ Kişiye özel harita ve 6 bölümlük detaylı analiz başarıyla oluşturuldu.', 'success');
+          } catch (err) {
+            showStatus(err.message, 'error');
+          }
+        });
+
+        document.getElementById('btnDownloadMarkdown').addEventListener('click', downloadMarkdownFile);
+        document.getElementById('btnPrintPdf').addEventListener('click', () => { window.print(); });
+      });
+    })();
+  </script>
+</body>
+</html>
